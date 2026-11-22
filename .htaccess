@@ -10,6 +10,12 @@ Options -Indexes +FollowSymLinks
   RewriteEngine On
   RewriteBase /
 
+  # Hide repo-only files from the public site (auto-deploy copies the whole repo).
+  # scripts/ holds page generators and tests; dotfiles include .gitignore and .github/.
+  # .well-known/ stays reachable for SSL validation.
+  RewriteRule ^scripts(?:/|$) - [R=404,L,NC]
+  RewriteRule (?:^|/)\.(?!well-known(?:/|$)) - [R=404,L]
+
   # Resolve legacy location queries before existing .html files bypass rewrites.
   # The handler validates the final static file and preserves attribution.
   RewriteCond %{QUERY_STRING} (^|&)(city|state)= [NC]
