@@ -1193,6 +1193,12 @@ function initMain() {
     if (document.getElementById('dynamic-seo-schema')) {
       return;
     }
+    // Pre-rendered pages ship their own title, description and structured data
+    // (see scripts/seo-tags.js). Overwriting them here replaced referral schema with a
+    // LocalBusiness/PlumbingService claim and swapped in older contractor wording.
+    if (document.querySelector('link[rel="canonical"]')) {
+      return;
+    }
     const seo = getSEOContext();
     const currentPath = (window.location.pathname + window.location.search).replace(/^\//, '');
     const pageUrl = `https://homeplumbingusa.com/${currentPath}`;

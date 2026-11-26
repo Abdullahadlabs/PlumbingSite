@@ -4,15 +4,20 @@
 <meta charset="UTF-8">
 <script id="hpu-theme-init">(function(){var r=document.documentElement,k='hpu-theme';function read(){try{return localStorage.getItem(k)}catch(e){return null}}function set(t){r.setAttribute('data-theme',t==='light'?'light':'dark');var b=document.querySelector('[data-theme-toggle]');if(b){var d=r.getAttribute('data-theme')==='dark';b.setAttribute('aria-pressed',String(d));b.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');b.title=d?'Switch to light mode':'Switch to dark mode'}}set(read());r.setAttribute('data-theme-ready','');document.addEventListener('DOMContentLoaded',function(){set(r.getAttribute('data-theme'))});document.addEventListener('click',function(e){if(!e.target.closest('[data-theme-toggle]'))return;var t=r.getAttribute('data-theme')==='dark'?'light':'dark';set(t);try{localStorage.setItem(k,t)}catch(e){}});window.addEventListener('storage',function(e){if(e.key===k)set(e.newValue)})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Water Quality & Hard Water: What Mineral Scale Really Does to Pipes & Fixtures | Home Plumbing USA Essential Guides & Tips</title>
-  <meta name="description" content="Over 85% of American homes have hard water. Learn how dissolved calcium and magnesium choke water flow, destroy appliances, and how whole-house water softeners protect your investment.">
+  <title>Water Quality &amp; Hard Water: What Mineral Scale Really Does to Pipes &amp; Fixtures | Home Plumbing USA</title>
+  <meta name="description" content="Hard water's calcium and magnesium choke water flow and shorten appliance life. Learn what scale does to pipes and how a whole-house softener helps.">
   <link rel="canonical" href="https://homeplumbingusa.com/blog/hard-water-effects-on-plumbing/">
+  <meta name="twitter:image" content="https://homeplumbingusa.com/public/images/project2-after.webp">
+  <meta name="twitter:description" content="Hard water's calcium and magnesium choke water flow and shorten appliance life. Learn what scale does to pipes and how a whole-house softener helps.">
+  <meta name="twitter:title" content="Water Quality &amp; Hard Water: What Mineral Scale Really Does to Pipes &amp; Fixtures">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:site_name" content="Home Plumbing USA">
 
   <!-- Open Graph / Social -->
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://homeplumbingusa.com/blog/hard-water-effects-on-plumbing/">
   <meta property="og:title" content="Water Quality & Hard Water: What Mineral Scale Really Does to Pipes & Fixtures">
-  <meta property="og:description" content="Over 85% of American homes have hard water. Learn how dissolved calcium and magnesium choke water flow, destroy appliances, and how whole-house water softeners protect your investment.">
+  <meta property="og:description" content="Hard water's calcium and magnesium choke water flow and shorten appliance life. Learn what scale does to pipes and how a whole-house softener helps.">
   <meta property="og:image" content="https://homeplumbingusa.com/public/images/project2-after.webp">
 
   <!-- Schema.org JSON-LD -->
@@ -31,7 +36,8 @@
           "@type": "Organization",
           "name": "Home Plumbing USA",
           "url": "https://homeplumbingusa.com",
-          "logo": "https://homeplumbingusa.com/public/images/logo.svg"
+          "logo": "https://homeplumbingusa.com/public/images/logo.svg",
+          "@id": "https://homeplumbingusa.com/#organization"
         }
       },
       "headline": "Water Quality & Hard Water: What Mineral Scale Really Does to Pipes & Fixtures",
@@ -41,13 +47,18 @@
       "dateModified": "2026-08-31",
       "author": {
         "@type": "Person",
-        "name": "David Chen, Licensed Plumbing Inspector"
+        "name": "David Chen",
+        "jobTitle": "Licensed Plumbing Inspector",
+        "worksFor": {
+          "@id": "https://homeplumbingusa.com/#organization"
+        }
       },
       "publisher": {
         "@type": "Organization",
         "name": "Home Plumbing USA",
         "url": "https://homeplumbingusa.com",
-        "logo": "https://homeplumbingusa.com/public/images/logo.svg"
+        "logo": "https://homeplumbingusa.com/public/images/logo.svg",
+        "@id": "https://homeplumbingusa.com/#organization"
       },
       "image": "https://homeplumbingusa.com/public/images/project2-after.webp",
       "mainEntityOfPage": "https://homeplumbingusa.com/blog/hard-water-effects-on-plumbing/",
@@ -79,7 +90,7 @@
     }
   ]
 }
-  </script>
+</script>
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -583,6 +594,6 @@
     </div>
   </footer>
 
-  <script src="/js/main.js"></script>
+  <script src="/js/main.js?v=20261127"></script>
 </body>
 </html>

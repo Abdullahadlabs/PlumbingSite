@@ -4,15 +4,20 @@
 <meta charset="UTF-8">
 <script id="hpu-theme-init">(function(){var r=document.documentElement,k='hpu-theme';function read(){try{return localStorage.getItem(k)}catch(e){return null}}function set(t){r.setAttribute('data-theme',t==='light'?'light':'dark');var b=document.querySelector('[data-theme-toggle]');if(b){var d=r.getAttribute('data-theme')==='dark';b.setAttribute('aria-pressed',String(d));b.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');b.title=d?'Switch to light mode':'Switch to dark mode'}}set(read());r.setAttribute('data-theme-ready','');document.addEventListener('DOMContentLoaded',function(){set(r.getAttribute('data-theme'))});document.addEventListener('click',function(e){if(!e.target.closest('[data-theme-toggle]'))return;var t=r.getAttribute('data-theme')==='dark'?'light':'dark';set(t);try{localStorage.setItem(k,t)}catch(e){}});window.addEventListener('storage',function(e){if(e.key===k)set(e.newValue)})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Faucet & Fixture Tips: How to Clear Aerator Scale & Fix Low Water Pressure | Home Plumbing USA Essential Guides & Tips</title>
-  <meta name="description" content="Is your kitchen pull-down sprayer sputtering or bathroom faucet trickling? Learn how mineral scaling chokes aerator screens, and how a simple vinegar soak restores full water volume.">
+  <title>Faucet &amp; Fixture Tips: How to Clear Aerator Scale &amp; Fix Low Water Pressure | Home Plumbing USA</title>
+  <meta name="description" content="Sputtering sprayer or trickling faucet? Learn how mineral scale chokes aerator screens and how a simple vinegar soak restores full water pressure.">
   <link rel="canonical" href="https://homeplumbingusa.com/blog/faucet-fixture-low-pressure-tips/">
+  <meta name="twitter:image" content="https://homeplumbingusa.com/public/images/project2-after.webp">
+  <meta name="twitter:description" content="Sputtering sprayer or trickling faucet? Learn how mineral scale chokes aerator screens and how a simple vinegar soak restores full water pressure.">
+  <meta name="twitter:title" content="Faucet &amp; Fixture Tips: How to Clear Aerator Scale &amp; Fix Low Water Pressure">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:site_name" content="Home Plumbing USA">
 
   <!-- Open Graph / Social -->
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://homeplumbingusa.com/blog/faucet-fixture-low-pressure-tips/">
   <meta property="og:title" content="Faucet & Fixture Tips: How to Clear Aerator Scale & Fix Low Water Pressure">
-  <meta property="og:description" content="Is your kitchen pull-down sprayer sputtering or bathroom faucet trickling? Learn how mineral scaling chokes aerator screens, and how a simple vinegar soak restores full water volume.">
+  <meta property="og:description" content="Sputtering sprayer or trickling faucet? Learn how mineral scale chokes aerator screens and how a simple vinegar soak restores full water pressure.">
   <meta property="og:image" content="https://homeplumbingusa.com/public/images/project2-after.webp">
 
   <!-- Schema.org JSON-LD -->
@@ -31,7 +36,8 @@
           "@type": "Organization",
           "name": "Home Plumbing USA",
           "url": "https://homeplumbingusa.com",
-          "logo": "https://homeplumbingusa.com/public/images/logo.svg"
+          "logo": "https://homeplumbingusa.com/public/images/logo.svg",
+          "@id": "https://homeplumbingusa.com/#organization"
         }
       },
       "headline": "Faucet & Fixture Tips: How to Clear Aerator Scale & Fix Low Water Pressure",
@@ -41,13 +47,18 @@
       "dateModified": "2026-09-02",
       "author": {
         "@type": "Person",
-        "name": "David Chen, Licensed Plumbing Inspector"
+        "name": "David Chen",
+        "jobTitle": "Licensed Plumbing Inspector",
+        "worksFor": {
+          "@id": "https://homeplumbingusa.com/#organization"
+        }
       },
       "publisher": {
         "@type": "Organization",
         "name": "Home Plumbing USA",
         "url": "https://homeplumbingusa.com",
-        "logo": "https://homeplumbingusa.com/public/images/logo.svg"
+        "logo": "https://homeplumbingusa.com/public/images/logo.svg",
+        "@id": "https://homeplumbingusa.com/#organization"
       },
       "image": "https://homeplumbingusa.com/public/images/project2-after.webp",
       "mainEntityOfPage": "https://homeplumbingusa.com/blog/faucet-fixture-low-pressure-tips/",
@@ -79,7 +90,7 @@
     }
   ]
 }
-  </script>
+</script>
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -583,6 +594,6 @@
     </div>
   </footer>
 
-  <script src="/js/main.js"></script>
+  <script src="/js/main.js?v=20261127"></script>
 </body>
 </html>

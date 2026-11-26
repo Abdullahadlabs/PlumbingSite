@@ -4,15 +4,20 @@
 <meta charset="UTF-8">
 <script id="hpu-theme-init">(function(){var r=document.documentElement,k='hpu-theme';function read(){try{return localStorage.getItem(k)}catch(e){return null}}function set(t){r.setAttribute('data-theme',t==='light'?'light':'dark');var b=document.querySelector('[data-theme-toggle]');if(b){var d=r.getAttribute('data-theme')==='dark';b.setAttribute('aria-pressed',String(d));b.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');b.title=d?'Switch to light mode':'Switch to dark mode'}}set(read());r.setAttribute('data-theme-ready','');document.addEventListener('DOMContentLoaded',function(){set(r.getAttribute('data-theme'))});document.addEventListener('click',function(e){if(!e.target.closest('[data-theme-toggle]'))return;var t=r.getAttribute('data-theme')==='dark'?'light':'dark';set(t);try{localStorage.setItem(k,t)}catch(e){}});window.addEventListener('storage',function(e){if(e.key===k)set(e.newValue)})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DIY vs. Pro: 4 Plumbing Fixes You Can Do Yourself (and 3 You Should Never Touch) | Home Plumbing USA Essential Guides & Tips</title>
-  <meta name="description" content="Tackling your own home repairs can be rewarding and cost-effective—if you know your limits. Discover which plumbing projects are safe for homeowners and which risk water damage or code violations.">
+  <title>DIY vs. Pro: 4 Plumbing Fixes You Can Do Yourself (and 3 You Should Never Touch) | Home Plumbing USA</title>
+  <meta name="description" content="Which plumbing jobs are safe to do yourself, and which risk water damage or code violations? A practical guide to the line between DIY and calling a pro.">
   <link rel="canonical" href="https://homeplumbingusa.com/blog/diy-vs-pro-plumbing-repairs/">
+  <meta name="twitter:image" content="https://homeplumbingusa.com/public/images/hero-plumbing.webp">
+  <meta name="twitter:description" content="Which plumbing jobs are safe to do yourself, and which risk water damage or code violations? A practical guide to the line between DIY and calling a pro.">
+  <meta name="twitter:title" content="DIY vs. Pro: 4 Plumbing Fixes You Can Do Yourself (and 3 You Should Never Touch)">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:site_name" content="Home Plumbing USA">
 
   <!-- Open Graph / Social -->
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://homeplumbingusa.com/blog/diy-vs-pro-plumbing-repairs/">
   <meta property="og:title" content="DIY vs. Pro: 4 Plumbing Fixes You Can Do Yourself (and 3 You Should Never Touch)">
-  <meta property="og:description" content="Tackling your own home repairs can be rewarding and cost-effective—if you know your limits. Discover which plumbing projects are safe for homeowners and which risk water damage or code violations.">
+  <meta property="og:description" content="Which plumbing jobs are safe to do yourself, and which risk water damage or code violations? A practical guide to the line between DIY and calling a pro.">
   <meta property="og:image" content="https://homeplumbingusa.com/public/images/hero-plumbing.webp">
 
   <!-- Schema.org JSON-LD -->
@@ -31,7 +36,8 @@
           "@type": "Organization",
           "name": "Home Plumbing USA",
           "url": "https://homeplumbingusa.com",
-          "logo": "https://homeplumbingusa.com/public/images/logo.svg"
+          "logo": "https://homeplumbingusa.com/public/images/logo.svg",
+          "@id": "https://homeplumbingusa.com/#organization"
         }
       },
       "headline": "DIY vs. Pro: 4 Plumbing Fixes You Can Do Yourself (and 3 You Should Never Touch)",
@@ -41,13 +47,18 @@
       "dateModified": "2026-08-30",
       "author": {
         "@type": "Person",
-        "name": "Sarah Jenkins, Homeowner Advisory Lead"
+        "name": "Sarah Jenkins",
+        "jobTitle": "Homeowner Advisory Lead",
+        "worksFor": {
+          "@id": "https://homeplumbingusa.com/#organization"
+        }
       },
       "publisher": {
         "@type": "Organization",
         "name": "Home Plumbing USA",
         "url": "https://homeplumbingusa.com",
-        "logo": "https://homeplumbingusa.com/public/images/logo.svg"
+        "logo": "https://homeplumbingusa.com/public/images/logo.svg",
+        "@id": "https://homeplumbingusa.com/#organization"
       },
       "image": "https://homeplumbingusa.com/public/images/hero-plumbing.webp",
       "mainEntityOfPage": "https://homeplumbingusa.com/blog/diy-vs-pro-plumbing-repairs/",
@@ -79,7 +90,7 @@
     }
   ]
 }
-  </script>
+</script>
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -583,6 +594,6 @@
     </div>
   </footer>
 
-  <script src="/js/main.js"></script>
+  <script src="/js/main.js?v=20261127"></script>
 </body>
 </html>

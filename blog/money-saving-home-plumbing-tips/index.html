@@ -4,15 +4,20 @@
 <meta charset="UTF-8">
 <script id="hpu-theme-init">(function(){var r=document.documentElement,k='hpu-theme';function read(){try{return localStorage.getItem(k)}catch(e){return null}}function set(t){r.setAttribute('data-theme',t==='light'?'light':'dark');var b=document.querySelector('[data-theme-toggle]');if(b){var d=r.getAttribute('data-theme')==='dark';b.setAttribute('aria-pressed',String(d));b.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');b.title=d?'Switch to light mode':'Switch to dark mode'}}set(read());r.setAttribute('data-theme-ready','');document.addEventListener('DOMContentLoaded',function(){set(r.getAttribute('data-theme'))});document.addEventListener('click',function(e){if(!e.target.closest('[data-theme-toggle]'))return;var t=r.getAttribute('data-theme')==='dark'?'light':'dark';set(t);try{localStorage.setItem(k,t)}catch(e){}});window.addEventListener('storage',function(e){if(e.key===k)set(e.newValue)})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Money-Saving Plumbing Tips: 7 Practical Ways to Slash Your Water Bills by 25% | Home Plumbing USA Essential Guides & Tips</title>
-  <meta name="description" content="Rising utility rates eating into your household budget? Implement these 7 easy, high-impact plumbing adjustments to cut water waste and lower energy heating bills immediately.">
+  <title>Money-Saving Plumbing Tips: 7 Practical Ways to Slash Your Water Bills by 25% | Home Plumbing USA</title>
+  <meta name="description" content="Rising utility bills? These 7 simple plumbing adjustments cut water waste and lower your water heating costs.">
   <link rel="canonical" href="https://homeplumbingusa.com/blog/money-saving-home-plumbing-tips/">
+  <meta name="twitter:image" content="https://homeplumbingusa.com/public/images/hero-plumbing.webp">
+  <meta name="twitter:description" content="Rising utility bills? These 7 simple plumbing adjustments cut water waste and lower your water heating costs.">
+  <meta name="twitter:title" content="Money-Saving Plumbing Tips: 7 Practical Ways to Slash Your Water Bills by 25%">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:site_name" content="Home Plumbing USA">
 
   <!-- Open Graph / Social -->
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://homeplumbingusa.com/blog/money-saving-home-plumbing-tips/">
   <meta property="og:title" content="Money-Saving Plumbing Tips: 7 Practical Ways to Slash Your Water Bills by 25%">
-  <meta property="og:description" content="Rising utility rates eating into your household budget? Implement these 7 easy, high-impact plumbing adjustments to cut water waste and lower energy heating bills immediately.">
+  <meta property="og:description" content="Rising utility bills? These 7 simple plumbing adjustments cut water waste and lower your water heating costs.">
   <meta property="og:image" content="https://homeplumbingusa.com/public/images/hero-plumbing.webp">
 
   <!-- Schema.org JSON-LD -->
@@ -31,7 +36,8 @@
           "@type": "Organization",
           "name": "Home Plumbing USA",
           "url": "https://homeplumbingusa.com",
-          "logo": "https://homeplumbingusa.com/public/images/logo.svg"
+          "logo": "https://homeplumbingusa.com/public/images/logo.svg",
+          "@id": "https://homeplumbingusa.com/#organization"
         }
       },
       "headline": "Money-Saving Plumbing Tips: 7 Practical Ways to Slash Your Water Bills by 25%",
@@ -41,13 +47,18 @@
       "dateModified": "2026-09-01",
       "author": {
         "@type": "Person",
-        "name": "Sarah Jenkins, Homeowner Advisory Lead"
+        "name": "Sarah Jenkins",
+        "jobTitle": "Homeowner Advisory Lead",
+        "worksFor": {
+          "@id": "https://homeplumbingusa.com/#organization"
+        }
       },
       "publisher": {
         "@type": "Organization",
         "name": "Home Plumbing USA",
         "url": "https://homeplumbingusa.com",
-        "logo": "https://homeplumbingusa.com/public/images/logo.svg"
+        "logo": "https://homeplumbingusa.com/public/images/logo.svg",
+        "@id": "https://homeplumbingusa.com/#organization"
       },
       "image": "https://homeplumbingusa.com/public/images/hero-plumbing.webp",
       "mainEntityOfPage": "https://homeplumbingusa.com/blog/money-saving-home-plumbing-tips/",
@@ -79,7 +90,7 @@
     }
   ]
 }
-  </script>
+</script>
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -583,6 +594,6 @@
     </div>
   </footer>
 
-  <script src="/js/main.js"></script>
+  <script src="/js/main.js?v=20261127"></script>
 </body>
 </html>

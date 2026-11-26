@@ -119,7 +119,7 @@
   <meta name="author" content="Home Plumbing USA">
   <meta name="publisher" content="Home Plumbing USA">
   <title>24/7 Plumbers in New Jersey | Emergency Plumbing Services</title>
-  <meta name="description" content="Looking for trusted plumbers in New Jersey? Home Plumbing USA connects you with licensed local technicians for 24/7 emergency repairs. Call 877-516-8705 today!">
+  <meta name="description" content="Plumbing referral information for New Jersey. Local service pages are not live yet; see the states where independent providers are listed.">
   <meta name="keywords" content="plumbers in New Jersey, emergency plumbing New Jersey, 24/7 local plumber New Jersey, New Jersey plumbing experts, water heater repair New Jersey, affordable plumber New Jersey, licensed plumbers NJ">
   <script>
     (function() {
@@ -301,30 +301,7 @@
 
         const currentPath = (window.location.pathname + window.location.search).replace(/^\//, '');
         const pageUrl = `https://homeplumbingusa.com/${currentPath}`;
-        const schemaObj = {
-          "@context": "https://schema.org",
-          "@type": "PlumbingService",
-          "name": schemaName,
-          "description": schemaDesc,
-          "url": pageUrl,
-          "telephone": "877-516-8705",
-          "priceRange": "$$",
-          "areaServed": {
-            "@type": "AdministrativeArea",
-            "name": areaServedName
-          },
-          "provider": {
-            "@type": "LocalBusiness",
-            "name": "Home Plumbing USA",
-            "image": "https://homeplumbingusa.com/images/logo.png"
-          }
-        };
-
-        const scriptEl = document.createElement('script');
-        scriptEl.id = 'dynamic-seo-schema';
-        scriptEl.type = 'application/ld+json';
-        scriptEl.textContent = JSON.stringify(schemaObj, null, 2);
-        document.head.appendChild(scriptEl);
+        // Structured data is static in the page head (scripts/seo-tags.js).
 
         const isMobile = window.innerWidth <= 600;
         let preloadHeroPath = '';
@@ -423,40 +400,42 @@
   </style>
   <link rel="icon" type="image/png" href="/public/images/favicon.png">
   <link rel="canonical" href="https://homeplumbingusa.com/state/new-jersey/">
+  <meta property="og:site_name" content="Home Plumbing USA">
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://homeplumbingusa.com/state/new-jersey/">
   <meta property="og:title" content="24/7 Plumbers in New Jersey | Emergency Plumbing Services">
-  <meta property="og:description" content="Looking for trusted plumbers in New Jersey? Home Plumbing USA connects you with licensed local technicians for 24/7 emergency repairs. Call 877-516-8705 today!">
+  <meta property="og:description" content="Plumbing referral information for New Jersey. Local service pages are not live yet; see the states where independent providers are listed.">
   <meta property="og:image" content="https://homeplumbingusa.com/public/images/hero-plumbing.webp">
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://homeplumbingusa.com/state/new-jersey/">
   <meta name="twitter:title" content="24/7 Plumbers in New Jersey | Emergency Plumbing Services">
-  <meta name="twitter:description" content="Looking for trusted plumbers in New Jersey? Home Plumbing USA connects you with licensed local technicians for 24/7 emergency repairs. Call 877-516-8705 today!">
+  <meta name="twitter:description" content="Plumbing referral information for New Jersey. Local service pages are not live yet; see the states where independent providers are listed.">
   <meta name="twitter:image" content="https://homeplumbingusa.com/public/images/hero-plumbing.webp">
   <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "PlumbingService",
-  "name": "Home Plumbing USA - New Jersey",
-  "description": "Professional plumbing and emergency repair services across New Jersey. Licensed, vetted plumbers available 24/7.",
+  "@type": "Service",
+  "@id": "https://homeplumbingusa.com/state/new-jersey/#service",
+  "name": "Plumbing Referral Information - New Jersey",
+  "serviceType": "Plumbing referral",
   "url": "https://homeplumbingusa.com/state/new-jersey/",
-  "telephone": "877-516-8705",
-  "priceRange": "$",
+  "description": "Home Plumbing USA is a referral website, not a plumbing contractor. Calls to 877-516-8705 route through the Lead Smart referral network, and we may receive compensation. Independent providers set their own prices, availability, and service terms. Confirm credentials and any charges before hiring.",
   "areaServed": {
     "@type": "AdministrativeArea",
     "name": "New Jersey"
   },
   "provider": {
-    "@type": "LocalBusiness",
+    "@type": "Organization",
+    "@id": "https://homeplumbingusa.com/#organization",
     "name": "Home Plumbing USA",
-    "image": "https://homeplumbingusa.com/images/logo.png"
+    "url": "https://homeplumbingusa.com/",
+    "description": "Home Plumbing USA is a referral website, not a plumbing contractor. Calls to 877-516-8705 route through the Lead Smart referral network, and we may receive compensation. Independent providers set their own prices, availability, and service terms. Confirm credentials and any charges before hiring."
   }
 }
-  </script>
+</script>
   
 </head>
 <body data-prefix="/" data-depth="0">
@@ -552,7 +531,7 @@
           <div class="hero-content">
             <div class="hero-badge"><i class="fas fa-star"></i> Trusted Plumbing Experts Statewide</div>
             <h1>Professional <span>Plumbing Services</span> in <span class="state-name">New Jersey</span></h1>
-            <p class="hero-text">Connecting home and business owners in <span class="state-name">New Jersey</span> with vetted, independent local plumbing experts in real-time. Fast, reliable service matches 24/7.</p>
+            <p class="hero-text">Connecting home and business owners in <span class="state-name">New Jersey</span> with independent local plumbing providers. Confirm availability and pricing with the provider.</p>
             <div class="hero-buttons">
               <a href="tel:877-516-8705" class="btn btn-accent btn-lg"><i class="fas fa-phone"></i> Speak to an Expert</a>
               <a href="#cities" class="btn btn-outline btn-lg"><i class="fas fa-map-location-dot"></i> Find Your City</a>
@@ -564,7 +543,7 @@
               </div>
               <div class="hero-stat">
                 <div class="hero-stat-number">100<span>%</span></div>
-                <div class="hero-stat-label">Licensed & Insured</div>
+                <div class="hero-stat-label">Verify License &amp; Insurance</div>
               </div>
               <div class="hero-stat">
                 <div class="hero-stat-number">Statewide</div>
@@ -583,14 +562,14 @@
                 <i class="fas fa-shield-halved"></i>
                 <div>
                   <h4>100% Satisfaction</h4>
-                  <p>Guaranteed Quality</p>
+                  <p>Review Provider Terms</p>
                 </div>
               </div>
               <div class="hero-floating-badge badge-emergency">
                 <i class="fas fa-bolt"></i>
                 <div>
                   <h4>24/7 Emergency</h4>
-                  <p>Fast Dispatch</p>
+                  <p>Confirm Timing</p>
                 </div>
               </div>
             </div>
@@ -605,13 +584,13 @@
         <div class="trust-grid">
           <div class="trust-card animate-on-scroll">
             <div class="trust-icon"><i class="fas fa-award"></i></div>
-            <p class="trust-title">Vetted Local Experts</p>
+            <p class="trust-title">Independent Providers</p>
             <p>Independent contractors with decades of experience</p>
           </div>
           <div class="trust-card animate-on-scroll">
             <div class="trust-icon"><i class="fas fa-id-badge"></i></div>
-            <p class="trust-title">Licensed &amp; Insured</p>
-            <p>Fully licensed, bonded, and insured plumbers</p>
+            <p class="trust-title">Verify License &amp; Insurance</p>
+            <p>Ask providers for license and insurance details</p>
           </div>
           <div class="trust-card animate-on-scroll">
             <div class="trust-icon"><i class="fas fa-shield-halved"></i></div>
@@ -626,7 +605,7 @@
           <div class="trust-card animate-on-scroll">
             <div class="trust-icon"><i class="fas fa-thumbs-up"></i></div>
             <p class="trust-title">100% Satisfaction</p>
-            <p>Your satisfaction is always guaranteed</p>
+            <p>Ask about workmanship and warranty terms</p>
           </div>
           <div class="trust-card animate-on-scroll">
             <div class="trust-icon"><i class="fas fa-truck-fast"></i></div>
@@ -654,7 +633,7 @@
           <div class="process-card animate-on-scroll">
             <div class="process-number">02</div>
             <p class="process-title">On-Site Inspection</p>
-            <p>Our licensed plumber arrives on time to conduct a thorough evaluation of the problem, inspecting pipes, fixtures, and systems to determine the root cause.</p>
+            <p>The provider you choose inspects pipes, fixtures and systems to find the root cause. Confirm any inspection fee first.</p>
           </div>
           <div class="process-card animate-on-scroll">
             <div class="process-number">03</div>
@@ -699,13 +678,13 @@
           <div class="service-card animate-on-scroll">
             <div class="service-icon"><i class="fas fa-clock"></i></div>
             <p class="service-title">Same Day Plumbing Repair</p>
-            <p>Fast, same-day plumbing repairs for common issues like dripping faucets, running toilets, and minor leaks. Quick turnaround, quality results.</p>
+            <p>Repairs for common issues like dripping faucets, running toilets and minor leaks.</p>
           </div>
 
           <div class="service-card animate-on-scroll">
             <div class="service-icon"><i class="fas fa-temperature-high"></i></div>
             <p class="service-title">Water Heater Repair</p>
-            <p>Expert diagnosis and repair for all types of water heaters including tank, tankless, electric, and gas models. Restore your hot water fast.</p>
+            <p>Diagnosis and repair for tank, tankless, electric and gas water heaters.</p>
           </div>
 
           <div class="service-card animate-on-scroll">
@@ -729,7 +708,7 @@
           <div class="service-card animate-on-scroll">
             <div class="service-icon"><i class="fas fa-plug-circle-xmark"></i></div>
             <p class="service-title">Clogged Drain Repair</p>
-            <p>Stubborn clogs cleared fast with professional tools and techniques. We tackle tough blockages in sinks, tubs, showers, and main sewer lines.</p>
+            <p>Clog clearing for sinks, tubs, showers and main sewer lines.</p>
           </div>
 
           <div class="service-card animate-on-scroll">
@@ -765,13 +744,13 @@
           <div class="service-card animate-on-scroll">
             <div class="service-icon"><i class="fas fa-droplet"></i></div>
             <p class="service-title">Pipe Leak Repair</p>
-            <p>Fast, reliable pipe leak repair for copper, PVC, PEX, and galvanized pipes. We stop leaks quickly to prevent water damage and mold growth.</p>
+            <p>Leak repair for copper, PVC, PEX and galvanized pipes to prevent water damage and mold.</p>
           </div>
 
           <div class="service-card animate-on-scroll">
             <div class="service-icon"><i class="fas fa-burst"></i></div>
             <p class="service-title">Burst Pipe Repair</p>
-            <p>Emergency burst pipe repair to stop flooding and water damage. Our team responds fast to isolate the break and make permanent repairs.</p>
+            <p>Burst pipe repair to stop flooding and water damage. Shut off the main water valve first.</p>
           </div>
 
           <div class="service-card animate-on-scroll">
@@ -795,7 +774,7 @@
         <div class="section-header animate-on-scroll">
           <div class="section-label">Service Directory</div>
           <h2 class="section-title">Select Your <span>City or Zip Code</span></h2>
-          <p class="section-desc">We dispatch plumbers to communities throughout the state. Select your city below to view available service options and technicians.</p>
+          <p class="section-desc">Select your city below for referral information and service options.</p>
         </div>
         <div class="areas-grid" id="areas-grid">
           <p class="areas-note" style="grid-column: 1 / -1; color: var(--text-muted); margin: 0 0 8px;">Local referral pages for New Jersey are not live yet. These states have local service pages today:</p>
@@ -832,58 +811,12 @@
     <section class="cta-section section" id="emergency">
       <div class="container">
         <div class="cta-content">
-          <h2>Need Emergency Plumbing Fast?</h2>
+          <h2>Need Emergency Plumbing Help?</h2>
           <div class="cta-phone"><i class="fas fa-phone"></i> <a href="tel:877-516-8705">877-516-8705</a></div>
-          <p>We are available 24/7 for burst pipes, major leaks, clogged sewers, and no hot water calls. Average arrival time is 45 minutes.</p>
+          <p>Availability and arrival times depend on the independent provider, location, and workload. Call to ask about availability; immediate or same-day attendance is not guaranteed.</p>
           <div class="cta-buttons">
             <a href="tel:877-516-8705" class="btn btn-accent btn-lg"><i class="fas fa-phone"></i> Call 24/7</a>
-            <a href="/contact" class="btn btn-outline btn-lg" style="border-color: rgba(255,255,255,0.3);"><i class="fas fa-file-lines"></i> Get a Free Quote</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== TESTIMONIALS / REVIEWS ==================== -->
-    <section class="section" id="reviews" style="background: var(--bg-surface);">
-      <div class="container">
-        <div class="section-header animate-on-scroll">
-          <div class="section-label">Reviews</div>
-          <h2 class="section-title">What Our <span>Customers Say</span></h2>
-          <p class="section-desc">Hear from local home and business owners about their experiences with Home Plumbing USA.</p>
-        </div>
-        <div class="testimonial-grid">
-          <div class="testimonial-card animate-on-scroll">
-            <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
-            <p class="testimonial-text">"Fast response, clean work, and reasonable pricing. They fixed a frozen pipe emergency during the winter freeze. Will definitely call them again!"</p>
-            <div class="testimonial-author">
-              <div class="testimonial-avatar">JD</div>
-              <div>
-                <div class="testimonial-name">John D.</div>
-                <div class="testimonial-location">Anchorage, AK</div>
-              </div>
-            </div>
-          </div>
-          <div class="testimonial-card animate-on-scroll">
-            <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
-            <p class="testimonial-text">"Home Plumbing USA replaced our old water heater. They were professional, gave us a flat quote up-front, and finished the installation in under 3 hours."</p>
-            <div class="testimonial-author">
-              <div class="testimonial-avatar">SM</div>
-              <div>
-                <div class="testimonial-name">Sarah M.</div>
-                <div class="testimonial-location">Fairbanks, AK</div>
-              </div>
-            </div>
-          </div>
-          <div class="testimonial-card animate-on-scroll">
-            <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
-            <p class="testimonial-text">"Outstanding service! Our sewer backed up on a Sunday morning and they had a technician out to clear the line in less than an hour. Fair pricing and no extra weekend fees."</p>
-            <div class="testimonial-author">
-              <div class="testimonial-avatar">RT</div>
-              <div>
-                <div class="testimonial-name">Robert T.</div>
-                <div class="testimonial-location">Juneau, AK</div>
-              </div>
-            </div>
+            <a href="/contact" class="btn btn-outline btn-lg" style="border-color: rgba(255,255,255,0.3);"><i class="fas fa-file-lines"></i> Request a Quote</a>
           </div>
         </div>
       </div>
@@ -899,7 +832,7 @@
             <img src="/public/images/logo.svg" alt="Home Plumbing USA Logo" class="logo-img" width="247" height="52" loading="lazy">
           </a>
           <h3 class="footer-title footer-brand-heading">Find Top-Rated Local Plumbing Experts in <span class="state-name">New Jersey</span></h3>
-          <p class="footer-brand-subheading">We connect homeowners in <span class="state-name">New Jersey</span> with vetted, background-checked, and licensed local plumbing contractors for fast &amp; reliable service.</p>
+          <p class="footer-brand-subheading">We connect homeowners in <span class="state-name">New Jersey</span> with independent local plumbing providers.</p>
         </div>
         <div class="footer-col">
           <div class="footer-title">Quick Links</div>
@@ -919,7 +852,7 @@
         <!-- Column 4 -->
         <div class="footer-col">
           <div class="footer-title">Need Help Now?</div>
-          <p>Speak directly with an active dispatch supervisor 24/7.</p>
+          <p>Call to ask about an independent provider.</p>
           <a href="tel:877-516-8705" class="footer-call-btn"><i class="fas fa-phone"></i> Call 24/7</a>
         </div>
       </div>
@@ -942,7 +875,7 @@
   </footer>
 
   <script src="/js/zipData.js" defer></script>
-  <script src="/js/main.js" defer></script>
+  <script src="/js/main.js?v=20261127" defer></script>
   <script>
     document.addEventListener('DOMContentLoaded', async function() {
       // US Zip-to-State Range Mapping Helper

@@ -26,6 +26,12 @@ Options -Indexes +FollowSymLinks
   RewriteRule ^ /%1/ [R=301,L]
   # Colorado's state page is /colorado/ (in the sitemap, linked by every Colorado page).
   RewriteRule ^state/colorado/?$ /colorado/ [R=301,L,NC]
+  # /blog.html is a second copy of /blog/.
+  RewriteCond %{QUERY_STRING} ^$
+  RewriteRule ^blog\.html$ /blog/ [R=301,L,NC]
+  # The legacy templates are only meant for ?city=/?state= lookups (resolver below).
+  RewriteCond %{QUERY_STRING} ^$
+  RewriteRule ^(state|service-detail|city-zip)\.html$ - [R=404,L,NC]
 
   # Resolve legacy location queries before existing .html files bypass rewrites.
   # The handler validates the final static file and preserves attribution.
@@ -184,8 +190,10 @@ Options -Indexes +FollowSymLinks
   RewriteCond %{DOCUMENT_ROOT}/state/$1.html -f
   RewriteRule ^state/([^/]+)/?$ state/$1.html [L]
 
-  # C. Route to state.html
-  RewriteRule ^state/([^/]+)/?$ state.html [L]
+  # C. Unknown states are a real 404. Serving state.html here answered every made-up
+  #    /state/<anything>/ with an indexable 200 (soft 404). Legacy ?state= lookups are
+  #    handled by legacy-route.php near the top of this file.
+  RewriteRule ^state/([^/]+)/?$ - [R=404,L]
 
   # ----------------------------------------------------------------------
   # 8. CLEAN SERVICE ROUTES
@@ -199,8 +207,9 @@ Options -Indexes +FollowSymLinks
   RewriteCond %{DOCUMENT_ROOT}/services/$1.html -f
   RewriteRule ^services/([^/]+)/?$ services/$1.html [L]
 
-  # C. Route to service-detail.html
-  RewriteRule ^services/([^/]+)/?$ service-detail.html [L]
+  # C. Unknown services are a real 404 (was: service-detail.html for any slug, a soft 404).
+  #    Legacy ?city=&state= lookups are handled by legacy-route.php near the top of this file.
+  RewriteRule ^services/([^/]+)/?$ - [R=404,L]
 
   # ----------------------------------------------------------------------
   # 9. ROOT STATIC PAGE RESOLUTION (Extensionless .html fallback)

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <script id="hpu-theme-init">(function(){var r=document.documentElement,k='hpu-theme';function read(){try{return localStorage.getItem(k)}catch(e){return null}}function set(t){r.setAttribute('data-theme',t==='light'?'light':'dark');var b=document.querySelector('[data-theme-toggle]');if(b){var d=r.getAttribute('data-theme')==='dark';b.setAttribute('aria-pressed',String(d));b.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');b.title=d?'Switch to light mode':'Switch to dark mode'}}set(read());r.setAttribute('data-theme-ready','');document.addEventListener('DOMContentLoaded',function(){set(r.getAttribute('data-theme'))});document.addEventListener('click',function(e){if(!e.target.closest('[data-theme-toggle]'))return;var t=r.getAttribute('data-theme')==='dark'?'light':'dark';set(t);try{localStorage.setItem(k,t)}catch(e){}});window.addEventListener('storage',function(e){if(e.key===k)set(e.newValue)})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Plumbing Referrals &amp; Local Service Information | Home Plumbing USA</title>
+  <title>Plumbing Referrals &amp; Local Service Info | Home Plumbing USA</title>
   <meta name="description" content="Find plumbing referral options with Home Plumbing USA. Learn about independent providers and confirm local availability, pricing, and credentials before hiring.">
   <meta name="keywords" content="24/7 emergency plumber, nationwide plumbing referral, local plumbers near me, vetted plumbing experts, water heater repair, drain cleaning, affordable plumbing services, residential plumbing">
   <!-- Performance Preconnect Hints -->
@@ -20,6 +20,16 @@
   <meta name="robots" content="index, follow">
   <meta name="author" content="Home Plumbing USA">
   <link rel="canonical" href="https://homeplumbingusa.com/">
+  <meta name="twitter:image" content="https://homeplumbingusa.com/public/images/hero-plumbing.webp">
+  <meta name="twitter:description" content="Find plumbing referral options with Home Plumbing USA. Learn about independent providers and confirm local availability, pricing, and credentials before hiring.">
+  <meta name="twitter:title" content="Plumbing Referrals &amp; Local Service Info | Home Plumbing USA">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:site_name" content="Home Plumbing USA">
+  <meta property="og:image" content="https://homeplumbingusa.com/public/images/hero-plumbing.webp">
+  <meta property="og:description" content="Find plumbing referral options with Home Plumbing USA. Learn about independent providers and confirm local availability, pricing, and credentials before hiring.">
+  <meta property="og:title" content="Plumbing Referrals &amp; Local Service Info | Home Plumbing USA">
+  <meta property="og:url" content="https://homeplumbingusa.com/">
+  <meta property="og:type" content="website">
 
   <!-- Google Tag Manager (Non-blocking, deferred execution) -->
   <script>
@@ -150,16 +160,7 @@
     }
   </style>
   <link rel="stylesheet" href="/css/style.css?v=theme-20261111b">
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "Home Plumbing USA",
-  "url": "https://homeplumbingusa.com/",
-  "logo": "https://homeplumbingusa.com/public/images/logo.svg",
-  "description": "Plumbing referral website helping homeowners seek independent plumbing providers."
-}
-  </script>
+  
   <style>
     .footer-call-btn,
     .footer-col a.footer-call-btn,
@@ -202,6 +203,40 @@
   </style>
   <link rel="icon" type="image/png" href="/public/images/favicon.png">
   <meta name="p:domain_verify" content="df6b549b3cc8e4c5ce9871dc7e60d08c"/>
+  <script type="application/ld+json" data-schema="site">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://homeplumbingusa.com/#website",
+      "url": "https://homeplumbingusa.com/",
+      "name": "Home Plumbing USA",
+      "publisher": {
+        "@id": "https://homeplumbingusa.com/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://homeplumbingusa.com/#organization",
+      "name": "Home Plumbing USA",
+      "url": "https://homeplumbingusa.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://homeplumbingusa.com/public/images/logo.png"
+      },
+      "description": "Home Plumbing USA is a referral website, not a plumbing contractor. Calls to 877-516-8705 route through the Lead Smart referral network, and we may receive compensation. Independent providers set their own prices, availability, and service terms. Confirm credentials and any charges before hiring.",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+1-877-516-8705",
+        "contactType": "customer service",
+        "areaServed": "US",
+        "availableLanguage": "English"
+      }
+    }
+  ]
+}
+  </script>
 </head>
 <body data-prefix="/" data-depth="0">
   <!-- Google Tag Manager (noscript) -->
@@ -1353,7 +1388,7 @@
     </div>
   </footer>
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0/dist/fuse.basic.min.js" defer></script>
-  <script src="/js/main.js" defer></script>
+  <script src="/js/main.js?v=20261127" defer></script>
 
   <!-- Mobile Sticky Action Bar -->
   <div class="mobile-sticky-bar">
