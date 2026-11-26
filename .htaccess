@@ -16,6 +16,17 @@ Options -Indexes +FollowSymLinks
   RewriteRule ^scripts(?:/|$) - [R=404,L,NC]
   RewriteRule (?:^|/)\.(?!well-known(?:/|$)) - [R=404,L]
 
+  # One URL per core page. These run before the "serve existing files" rule, which
+  # otherwise answers /about.html etc. with a 200 duplicate of /about.
+  # Legacy ?city=/?state= lookups on services.html are left to the resolver below.
+  RewriteCond %{QUERY_STRING} ^$
+  RewriteCond %{THE_REQUEST} \s/(about|services|projects|contact|disclaimer)\.html[\s?] [NC]
+  RewriteRule ^ /%1 [R=301,L]
+  RewriteCond %{THE_REQUEST} \s/(privacy-policy|terms-and-conditions)(?:\.html)?[\s?] [NC]
+  RewriteRule ^ /%1/ [R=301,L]
+  # Colorado's state page is /colorado/ (in the sitemap, linked by every Colorado page).
+  RewriteRule ^state/colorado/?$ /colorado/ [R=301,L,NC]
+
   # Resolve legacy location queries before existing .html files bypass rewrites.
   # The handler validates the final static file and preserves attribution.
   RewriteCond %{QUERY_STRING} (^|&)(city|state)= [NC]

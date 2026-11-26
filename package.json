@@ -6,7 +6,9 @@
   "scripts": {
     "build:states": "node scripts/generate-state-pages.js",
     "generate:seo": "node scripts/generate-state-seo.js",
-    "generate:sitemaps": "node generate-sitemaps.js"
+    "generate:sitemaps": "node generate-sitemaps.js",
+    "apply:links": "node scripts/apply-internal-links.js",
+    "test:links": "node scripts/test-internal-links.js"
   },
   "dependencies": {},
   "devDependencies": {}
