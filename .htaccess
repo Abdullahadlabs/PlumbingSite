@@ -6,9 +6,21 @@
 DirectoryIndex index.html index.php
 Options -Indexes +FollowSymLinks
 
+# Branded "not found" page (noindex) instead of the host's generic one.
+ErrorDocument 404 /404.html
+
+# Browsers should only ever use HTTPS for this host (1 year; subdomains not included).
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000" "expr=%{HTTPS} == 'on' || %{HTTP:X-Forwarded-Proto} == 'https'"
+</IfModule>
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
+
+  # One host: www.homeplumbingusa.com served a full duplicate of the site.
+  RewriteCond %{HTTP_HOST} ^www\.(homeplumbingusa\.com)$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L,NE]
 
   # Hide repo-only files from the public site (auto-deploy copies the whole repo).
   # scripts/ holds page generators and tests; dotfiles include .gitignore and .github/.

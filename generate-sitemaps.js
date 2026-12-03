@@ -41,7 +41,9 @@ function buildSitemaps(files) {
     const hub = state === 'colorado' ? 'colorado/index.html' : `state/${state}/index.html`;
     if (!files.has(hub)) throw new Error(`Missing state hub: ${hub}`);
     urls.push(DOMAIN + '/' + hub.replace(/index\.html$/, ''));
-    const pagePattern = new RegExp(`^${state}/[a-z0-9-]+-\\d{5}/(?:[a-z0-9-]+/)?index\\.html$`);
+    // City hubs only. ZIP-level service pages are noindex (templated duplicates, see
+    // scripts/page-fixes.js), and a sitemap should list indexable URLs only.
+    const pagePattern = new RegExp(`^${state}/[a-z0-9-]+-\\d{5}/index\\.html$`);
     for (const file of [...files].sort()) {
       if (pagePattern.test(file)) urls.push(DOMAIN + '/' + file.replace(/index\.html$/, ''));
     }

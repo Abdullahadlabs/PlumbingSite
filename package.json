@@ -10,7 +10,10 @@
     "apply:links": "node scripts/apply-internal-links.js",
     "test:links": "node scripts/test-internal-links.js",
     "apply:seo": "node scripts/apply-seo-tags.js",
-    "test:seo": "node scripts/test-seo-tags.js"
+    "test:seo": "node scripts/test-seo-tags.js",
+    "apply:fixes": "node scripts/apply-page-fixes.js",
+    "test:fixes": "node scripts/test-page-fixes.js",
+    "postprocess": "node scripts/apply-internal-links.js && node scripts/apply-seo-tags.js && node scripts/apply-page-fixes.js && node generate-sitemaps.js"
   },
   "dependencies": {},
   "devDependencies": {}

@@ -18,7 +18,7 @@ const PHONE = '877-516-8705';
 const LOGO = `${DOMAIN}/public/images/logo.png`;
 const OG_IMAGE = `${DOMAIN}/public/images/hero-plumbing.webp`;
 // js/main.js is served with a one-year immutable cache: bump this whenever main.js changes.
-const MAIN_JS_VERSION = '20261127';
+const MAIN_JS_VERSION = '20261204';
 const STATE_NAMES = { TX: 'Texas', FL: 'Florida', AK: 'Alaska', CO: 'Colorado' };
 const TIMING = 'Availability and arrival times depend on the independent provider, location, and workload. Call to ask about availability; immediate or same-day attendance is not guaranteed.';
 const CREDENTIALS = 'Providers are independent businesses. Request and verify applicable licensing, insurance, and qualifications before hiring. This website does not guarantee individual credentials.';
@@ -136,7 +136,7 @@ const HUB_RULES = [
   [/^Licensed &(?:amp;)? Insured Plumbing Specialists in (.+)$/, (m, c) => `Plumbing Referral Information in ${m[1]}`],
   [/^When [\s\S]*Home Plumbing USA connects you with prompt[\s\S]*$/, (m, c) => `Home Plumbing USA is a referral service. Call to ask about independent plumbers who may serve ${c.city} (${c.zip}) for clogged drains, water heaters, leaks, sewer lines and emergencies.`],
   [/^Direct dispatch and premier residential solutions engineered specifically for (.+) households and businesses\.$/, m => `Common plumbing problems in ${m[1]} and what each repair usually involves.`],
-  [/^24\/7 Emergency Plumbing Dispatch$/, () => 'Emergency Plumbing'],
+  [/^24\/7 Emergency Plumbing Dispatch$/, () => 'Emergency Plumbing Help'],
   [/^Under 45-minute urgent response across [\s\S]*$/, (m, c) => `Burst pipes, sewage overflows and water heater ruptures need fast action. Shut off the main water valve, then call to ask about an independent provider's availability in ${c.city}.`],
   [/^&lt; 45 Min Arrival$/, () => 'Ask About Timing'],
   [/^Flat-Rate Quoting$/, () => 'Written Estimates'],

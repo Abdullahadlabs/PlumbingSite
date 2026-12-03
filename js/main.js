@@ -386,16 +386,17 @@ function initMain() {
   if (topBarContent) {
     const textSpan = topBarContent.querySelector('span:not(.pulse-dot)') || Array.from(topBarContent.querySelectorAll('span')).pop();
     if (textSpan) {
+      // Referral wording: this site cannot promise hours or pricing for independent providers.
       if (currentLoc.city && currentLoc.state) {
         const stateCode = getStateCode(currentLoc.state);
-        textSpan.textContent = `24/7 Emergency Plumbers in ${currentLoc.city}, ${stateCode} - Same Price, Holidays Included!`;
+        textSpan.textContent = `Plumbing referrals in ${currentLoc.city}, ${stateCode} — confirm availability and pricing`;
       } else if (currentLoc.city) {
-        textSpan.textContent = `24/7 Emergency Plumbers in ${currentLoc.city} - Same Price, Holidays Included!`;
+        textSpan.textContent = `Plumbing referrals in ${currentLoc.city} — confirm availability and pricing`;
       } else if (currentLoc.state) {
         const stateName = currentLoc.state.charAt(0).toUpperCase() + currentLoc.state.slice(1);
-        textSpan.textContent = `24/7 Emergency Plumbers in ${stateName} - Same Price, Holidays Included!`;
+        textSpan.textContent = `Plumbing referrals in ${stateName} — confirm availability and pricing`;
       } else {
-        textSpan.textContent = `24/7 Emergency Plumbers - Same Price, Holidays Included!`;
+        textSpan.textContent = `Plumbing referrals — confirm availability and pricing`;
       }
     }
   }

@@ -7,9 +7,9 @@ const fixture = new Set([...hubs, 'index.html', 'blog/index.html', 'privacy-poli
   'texas/austin-78735/index.html', 'texas/austin-78735/drain-cleaning/index.html',
   'texas/empty-directory/readme.txt', 'blog/example/index.html']);
 const maps = buildSitemaps(fixture);
+// ZIP-level service pages are noindex and stay out of the sitemap.
 assert.deepEqual(maps['sitemap-tx.xml'], [
   'https://homeplumbingusa.com/state/texas/',
-  'https://homeplumbingusa.com/texas/austin-78735/drain-cleaning/',
   'https://homeplumbingusa.com/texas/austin-78735/'
 ]);
 assert(maps['sitemap-pages.xml'].includes('https://homeplumbingusa.com/blog/'));

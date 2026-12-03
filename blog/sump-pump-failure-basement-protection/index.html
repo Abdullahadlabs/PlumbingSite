@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <script id="hpu-theme-init">(function(){var r=document.documentElement,k='hpu-theme';function read(){try{return localStorage.getItem(k)}catch(e){return null}}function set(t){r.setAttribute('data-theme',t==='light'?'light':'dark');var b=document.querySelector('[data-theme-toggle]');if(b){var d=r.getAttribute('data-theme')==='dark';b.setAttribute('aria-pressed',String(d));b.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');b.title=d?'Switch to light mode':'Switch to dark mode'}}set(read());r.setAttribute('data-theme-ready','');document.addEventListener('DOMContentLoaded',function(){set(r.getAttribute('data-theme'))});document.addEventListener('click',function(e){if(!e.target.closest('[data-theme-toggle]'))return;var t=r.getAttribute('data-theme')==='dark'?'light':'dark';set(t);try{localStorage.setItem(k,t)}catch(e){}});window.addEventListener('storage',function(e){if(e.key===k)set(e.newValue)})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-NHGT9PF7');</script>
+  <!-- End Google Tag Manager -->
   <title>Sump Pump &amp; Basement Protection: Why Battery Backups Prevent Disasters | Home Plumbing USA</title>
   <meta name="description" content="Storms that flood basements often knock out power too. Learn why a battery backup sump pump is the best protection against a flooded basement.">
   <link rel="canonical" href="https://homeplumbingusa.com/blog/sump-pump-failure-basement-protection/">
@@ -151,7 +158,7 @@
       border-radius: 0 var(--radius-md) var(--radius-md) 0;
       margin: 28px 0;
     }
-    .post-takeaway-box h4 {
+    .post-takeaway-box h2, .post-takeaway-box h4 {
       color: var(--accent);
       font-size: 1.15rem;
       margin-bottom: 8px;
@@ -362,10 +369,10 @@
             </div>
           </div>
 
-          <img src="/public/images/hero-plumbing-team.webp" alt="Sump Pump & Basement Protection: Why Battery Backups Prevent Disasters" class="article-hero-img">
+          <img height="1024" width="1024" src="/public/images/hero-plumbing-team.webp" alt="Sump Pump & Basement Protection: Why Battery Backups Prevent Disasters" class="article-hero-img">
 
           <div class="post-takeaway-box">
-            <h4><i class="fas fa-bolt"></i> Key Takeaway</h4>
+            <h2><i class="fas fa-bolt"></i> Key Takeaway</h2>
             <p style="margin: 0; color:var(--theme-ink, #fff); font-size: 1rem; line-height: 1.6;">Severe rainstorms that cause basement flooding often knock out municipal electrical power. Learn why a secondary battery backup sump pump is your home's best insurance policy.</p>
           </div>
 
@@ -594,6 +601,6 @@
     </div>
   </footer>
 
-  <script src="/js/main.js?v=20261127"></script>
+  <script src="/js/main.js?v=20261204"></script>
 </body>
 </html>
