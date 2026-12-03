@@ -74,6 +74,19 @@ ErrorDocument 404 /404.html
   # Colorado has its own index.html and remains at /colorado/.
   RewriteRule ^(alaska|texas|florida)/?$ /state/$1/ [R=301,L]
 
+  # Merged cities (scripts/build-merged-cities.js): a city's ZIP pages 301 to its city page,
+  # e.g. /florida/miami-33125/ -> /florida/miami/. Fires only once the city page exists.
+  RewriteCond %{DOCUMENT_ROOT}/$1/$2/index.html -f
+  RewriteRule ^(texas|florida|alaska|colorado)/([a-z0-9-]+)-\d{5}/?$ /$1/$2/ [R=301,L]
+  RewriteCond %{DOCUMENT_ROOT}/$1/$2/$3/index.html -f
+  RewriteRule ^(texas|florida|alaska|colorado)/([a-z0-9-]+)-\d{5}/([a-z0-9-]+)/?$ /$1/$2/$3/ [R=301,L]
+
+  # Old /city/ and /service-areas/ links, and ZIP URLs with no folder (run-together names such
+  # as fortworth-76115), are resolved by ZIP code in legacy-route.php: one 301 or a 404.
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^(?:city/[a-z]+/[^/]+/\d{5}|service-areas/[a-z]{2}-[a-z0-9-]+-\d{5}(?:/[a-z0-9-]+)?|(?:alaska|texas|florida|colorado)/[a-z0-9-]+-\d{5}(?:/[a-z0-9-]+)?)/?$ legacy-route.php [L,DPI,NC]
+
   # ----------------------------------------------------------------------
   # 3. ENFORCE TRAILING SLASH ON PHYSICAL DIRECTORIES
   # Automatically 301 redirect directory paths lacking a trailing slash

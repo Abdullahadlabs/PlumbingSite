@@ -35,6 +35,13 @@ assert(blog.includes('.post-takeaway-box h2, .post-takeaway-box h4 {') && seq(bl
 const home = apply(page('/', '<nav><h4 class="blog-featured-title">Guide</h4></nav><main><h1>Home</h1></main>'));
 assert.equal(seq(home), '1');
 
+// Ranking service pages stay indexable (scripts/indexable.js), ZIP-level or city-level.
+for (const p of ['/texas/austin-78749/water-heater-repair/', '/florida/miami/water-heater-repair/', '/texas/houston-77027/sewer-line-repair/']) {
+  const out = apply(page(p, '<main><h1>W</h1></main>').replace('<title>', '<meta name="robots" content="noindex, follow">\n  <title>'));
+  assert(!/name="robots"/.test(out), 'indexable: ' + p);
+}
+assert(/noindex, follow/.test(apply(page('/florida/miami/drain-cleaning/', '<main><h1>D</h1></main>'))), 'city-level drain cleaning stays noindex');
+
 // Fallback templates are left alone.
 assert.equal(apply('<html><head></head></html>', 'state.html'), '<html><head></head></html>');
 console.log('page-fixes tests passed');

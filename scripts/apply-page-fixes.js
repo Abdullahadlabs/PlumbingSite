@@ -25,8 +25,10 @@ const pick = (h, re) => h.match(re) || [];
     assert(pick(after, new RegExp(GTM_ID + "'\\)", 'g')).length === 1, 'one GTM container: ' + file);
     const rb = pick(before, /<meta name="robots"[^>]*>/g).join(), ra = pick(after, /<meta name="robots"[^>]*>/g).join();
     if (rb !== ra) {
-      assert(/^(texas|florida|alaska|colorado)\/[^/]+-\d{5}\/[^/]+\/index\.html$/.test(file) && ra === '<meta name="robots" content="noindex, follow">', 'robots changed: ' + file);
-      stats.noindexed++;
+      // Only city service pages, and only between "noindex, follow" and no robots tag (indexable).
+      assert(/^(texas|florida|alaska|colorado)\/[^/]+\/[^/]+\/index\.html$/.test(file) &&
+        (ra === '<meta name="robots" content="noindex, follow">' || (ra === '' && rb === '<meta name="robots" content="noindex, follow">')), 'robots changed: ' + file);
+      if (ra) stats.noindexed++; else stats.reindexed = (stats.reindexed || 0) + 1;
     }
     if (!before.includes(GTM_ID)) stats.gtmAdded++;
     fs.writeFileSync(file, after);

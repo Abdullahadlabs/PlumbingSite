@@ -20,6 +20,24 @@ function hpu_existing_path($root, $candidate) {
     return substr($candidate, -1) === '/' ? is_file($file . 'index.html') : is_file($file) || is_file($file . '.html');
 }
 
+/** Page for a ZIP code: its merged city page (scripts/merged-cities.json), else the one ZIP folder
+ *  for that ZIP whatever the city slug (old links run names together: fortworth-76115). */
+function hpu_zip_path($root, $state, $zip, $service) {
+    $suffix = $service !== '' ? $service . '/' : '';
+    $json = @file_get_contents(rtrim($root, '/') . '/scripts/merged-cities.json');
+    $merged = $json ? json_decode($json, true) : null;
+    if (is_array($merged)) {
+        foreach ($merged as $city) {
+            if (($city['state'] ?? '') === $state && in_array($zip, $city['zips'] ?? [], true)) {
+                return '/' . $state . '/' . $city['slug'] . '/' . $suffix;
+            }
+        }
+    }
+    $dirs = glob(rtrim($root, '/') . '/' . $state . '/*-' . $zip, GLOB_ONLYDIR);
+    if ($dirs && count($dirs) === 1) return '/' . $state . '/' . basename($dirs[0]) . '/' . $suffix;
+    return null;
+}
+
 function hpu_legacy_destination($uri, $query, $root) {
     $path = parse_url($uri, PHP_URL_PATH);
     if (!is_string($path)) return null;
@@ -58,7 +76,17 @@ function hpu_legacy_destination($uri, $query, $root) {
             }
             if (strpos($service, 'toilet-repair') === 0) $service = 'emergency-plumbing';
             if ($service !== '') $candidate .= "$service/";
+            if (!hpu_existing_path($root, $candidate)) {
+                $byZip = hpu_zip_path($root, $state, $zip, $service);
+                if ($byZip !== null) $candidate = $byZip;
+            }
         }
+    } elseif (preg_match('~^/(?:city/([a-z]+)/[^/]+|service-areas/([a-z]{2})-[a-z0-9-]+|(alaska|texas|florida|colorado)/[a-z0-9-]+)[-/]([0-9]{5})(?:/([a-z0-9-]+))?/?$~iD', $path, $m)) {
+        // Old /city/, /service-areas/ and run-together or merged ZIP URLs, resolved by ZIP code.
+        $state = $states[strtolower($m[1] ?: ($m[2] ?: $m[3]))] ?? null;
+        if ($state === null) return null;
+        $candidate = hpu_zip_path($root, $state, $m[4], strtolower($m[5] ?? ''));
+        if ($candidate === null) return null;
     } elseif (preg_match('/[A-Z]/', $path)) {
         // LiteSpeed's expression backreferences previously redirected these to /.
         $candidate = strtolower($path);

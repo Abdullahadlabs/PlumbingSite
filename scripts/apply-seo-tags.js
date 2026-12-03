@@ -23,7 +23,7 @@ for (const file of files) {
   for (const m of after.matchAll(/type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/g)) JSON.parse(m[1]);
   const tb = pick(before, /<title>[\s\S]*?<\/title>/), ta = pick(after, /<title>[\s\S]*?<\/title>/);
   if (tb[0] !== ta[0]) {
-    assert(/^(index\.html|blog\.html|blog\/|state\/[^/]+\/index\.html|(texas|florida|alaska|colorado)\/[^/]+-\d{5}\/[^/]+\/)/.test(file), 'Title changed on unexpected page: ' + file);
+    assert(/^(index\.html|blog\.html|blog\/|state\/[^/]+\/index\.html|(texas|florida|alaska|colorado)\/[^/]+\/[^/]+\/)/.test(file), 'Title changed on unexpected page: ' + file);
     stats.titles++;
   }
   fs.writeFileSync(file, after);

@@ -16,7 +16,8 @@ const GTM = `
   'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
   })(window,document,'script','dataLayer','${GTM_ID}');</script>
   <!-- End Google Tag Manager -->`;
-const HEADING_FONT = "font-family: 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;";
+const { serviceIndexable, isServicePath } = require('./indexable');
+const HEADING_FONT ="font-family: 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;";
 const canonicalPath = html => ((/<link[^>]+rel="canonical"[^>]+href="https:\/\/homeplumbingusa\.com(\/[^"]*)"/i.exec(html) || [])[1]) || null;
 
 function noindex(html) {
@@ -41,8 +42,11 @@ function imageSizes(html, sizes) {
     return t;
   });
 }
-function servicePage(html) {
-  html = noindex(html);
+function servicePage(html, path) {
+  // noindex, except the service pages Search Console shows ranking (scripts/indexable.js).
+  html = serviceIndexable(path)
+    ? html.replace(/\s*<meta name="robots" content="noindex, follow">/i, '')
+    : noindex(html);
   // Hero cards sit right under the H1 as H4s; they are labels, not sections.
   html = html.replace(/<h4 style="(color:var\(--theme-ink, #fff\); font-size: 1\.05rem; font-weight: 700; margin-bottom: 0\.25rem;)">([^<]+)<\/h4>/g,
     (all, style, text) => `<p style="${HEADING_FONT} ${style}">${text}</p>`);
@@ -88,8 +92,9 @@ function apply(html, file, sizes) {
   if (file && /^(state|service-detail|city-zip)\.html$/.test(file)) return html;
   const p = canonicalPath(html);
   if (!p) return html;
-  if (/^\/(texas|florida|alaska|colorado)\/[a-z0-9-]+-\d{5}\/[a-z0-9-]+\/$/.test(p)) html = servicePage(html);
-  else if (/^\/(texas|florida|alaska|colorado)\/[a-z0-9-]+-\d{5}\/$/.test(p)) html = hub(html);
+  // City pages may be ZIP-level (/texas/austin-78735/) or merged city-level (/florida/miami/).
+  if (isServicePath(p)) html = servicePage(html, p);
+  else if (/^\/(texas|florida|alaska|colorado)\/[a-z0-9-]+\/$/.test(p)) html = hub(html);
   else if (/^\/blog\/[a-z0-9-]+\/$/.test(p)) html = blogPost(html);
   else if (p === '/') html = homepage(html);
   else if (/^\/state\/[a-z0-9-]+\/$/.test(p)) html = stateHub(html);

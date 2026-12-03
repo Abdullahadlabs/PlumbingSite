@@ -1,6 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
+const { serviceIndexable } = require('./scripts/indexable');
 
 const DOMAIN = 'https://homeplumbingusa.com';
 const STATES = { alaska: 'ak', texas: 'tx', florida: 'fl', colorado: 'colorado' };
@@ -43,9 +44,12 @@ function buildSitemaps(files) {
     urls.push(DOMAIN + '/' + hub.replace(/index\.html$/, ''));
     // City hubs only. ZIP-level service pages are noindex (templated duplicates, see
     // scripts/page-fixes.js), and a sitemap should list indexable URLs only.
-    const pagePattern = new RegExp(`^${state}/[a-z0-9-]+-\\d{5}/index\\.html$`);
+    // City hubs (ZIP-level or merged city-level), plus the service pages that stay indexable.
+    const pagePattern = new RegExp(`^${state}/[a-z0-9-]+/index\\.html$`);
+    const servicePattern = new RegExp(`^${state}/[a-z0-9-]+/[a-z0-9-]+/index\\.html$`);
     for (const file of [...files].sort()) {
-      if (pagePattern.test(file)) urls.push(DOMAIN + '/' + file.replace(/index\.html$/, ''));
+      const url = '/' + file.replace(/index\.html$/, '');
+      if (pagePattern.test(file) || (servicePattern.test(file) && serviceIndexable(url))) urls.push(DOMAIN + url);
     }
     maps[`sitemap-${suffix}.xml`] = urls;
   }

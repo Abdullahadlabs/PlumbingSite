@@ -132,9 +132,11 @@ function hubSchema(html, url, ctx) {
 
 // ---------- city hubs: visible copy ----------
 // Each rule rewrites one templated sentence. ctx: { city, zip, st, stateName }.
+// "Austin (78735)" on ZIP-level pages, "Miami" on merged city pages.
+const place = c => c.zip ? `${c.city} (${c.zip})` : c.city;
 const HUB_RULES = [
   [/^Licensed &(?:amp;)? Insured Plumbing Specialists in (.+)$/, (m, c) => `Plumbing Referral Information in ${m[1]}`],
-  [/^When [\s\S]*Home Plumbing USA connects you with prompt[\s\S]*$/, (m, c) => `Home Plumbing USA is a referral service. Call to ask about independent plumbers who may serve ${c.city} (${c.zip}) for clogged drains, water heaters, leaks, sewer lines and emergencies.`],
+  [/^When [\s\S]*Home Plumbing USA connects you with prompt[\s\S]*$/, (m, c) => `Home Plumbing USA is a referral service. Call to ask about independent plumbers who may serve ${place(c)} for clogged drains, water heaters, leaks, sewer lines and emergencies.`],
   [/^Direct dispatch and premier residential solutions engineered specifically for (.+) households and businesses\.$/, m => `Common plumbing problems in ${m[1]} and what each repair usually involves.`],
   [/^24\/7 Emergency Plumbing Dispatch$/, () => 'Emergency Plumbing Help'],
   [/^Under 45-minute urgent response across [\s\S]*$/, (m, c) => `Burst pipes, sewage overflows and water heater ruptures need fast action. Shut off the main water valve, then call to ask about an independent provider's availability in ${c.city}.`],
@@ -159,7 +161,7 @@ const HUB_RULES = [
   [/^24\/7 Dispatch Desk:$/, () => 'Referral Phone:'],
   // Colorado hub template
   [/^Vetted Local Plumbing Network (&bull;|•) (.+)$/, m => `Plumbing Referral Information ${m[1]} ${m[2]}`],
-  [/^Connecting homeowners and commercial property managers in [\s\S]*$/, (m, c) => `Home Plumbing USA is a referral service. Call to ask about independent plumbers who may serve ${c.city} (${c.zip}) for frozen pipes, drains, water heaters, leaks and emergencies.`],
+  [/^Connecting homeowners and commercial property managers in [\s\S]*$/, (m, c) => `Home Plumbing USA is a referral service. Call to ask about independent plumbers who may serve ${place(c)} for frozen pipes, drains, water heaters, leaks and emergencies.`],
   [/^24\/7 Plumbers Dispatched to$/, () => 'Plumbing Referrals for'],
   [/^&bull; Vetted Independent Network &bull;$/, () => '&bull; Independent Providers &bull;'],
   [/^Upfront Flat-Rate$/, () => 'Written Estimates'],
@@ -228,7 +230,7 @@ const HUB_RULES = [
   [/^Our network plumbers are fully versed in local building codes and the (\w+) Plumbing Code\.[\s\S]*$/, m => `Work should follow the ${m[1]} Plumbing Code: correct slope, venting and materials, with permits and inspections where required. Ask your provider to confirm this before work starts.`],
   [/^We provide 24\/7 emergency dispatch services across ([\s\S]+?) and surrounding areas\.$/, m => `This map shows ${m[1]}. It does not show a local office or guarantee service coverage.`],
   [/^Request a No-Obligation Quote in (.+)$/, m => `Ask About Plumbing Help in ${m[1]}`],
-  [/^Contact our dispatch center now[\s\S]*$/, (m, c) => `Call to ask about independent providers who may serve ${c.city} (${c.zip}). Confirm availability, credentials and pricing directly with the provider.`],
+  [/^Contact our dispatch center now[\s\S]*$/, (m, c) => `Call to ask about independent providers who may serve ${place(c)}. Confirm availability, credentials and pricing directly with the provider.`],
   [/^Connecting property owners across (.+?) with vetted, licensed local plumbing contractors[\s\S]*$/, m => `Referral information for property owners in ${m[1]}. Home Plumbing USA is not a plumbing contractor.`],
   [/^24\/7 Plumbers in (.+)$/, m => `Plumbing Referrals in ${m[1]}`]
 ];
@@ -274,7 +276,7 @@ function hubCopy(html, ctx) {
 function cityHub(html, url, ctx) {
   html = hubSchema(html, url, ctx);
   html = hubCopy(html, ctx);
-  const desc = `Plumbing referrals in ${ctx.city}, ${ctx.st} ${ctx.zip}: drains, water heaters, leaks and emergencies. Call ${PHONE} to reach an independent local provider.`;
+  const desc = `Plumbing referrals in ${ctx.city}, ${ctx.st}${ctx.zip ? " " + ctx.zip : ""}: drains, water heaters, leaks and emergencies. Call ${PHONE} to reach an independent local provider.`;
   return syncDescriptions(html, desc);
 }
 function stateHub(html, url, ctx) {
@@ -383,12 +385,15 @@ function apply(html, file) {
   if (!url || !url.startsWith(DOMAIN)) return html;
   const path = url.slice(DOMAIN.length);
   let m;
-  if ((m = /^\/(texas|florida|alaska|colorado)\/([a-z0-9-]+)-(\d{5})\/([a-z0-9-]+)\/$/.exec(path))) html = servicePage(html, url, [null, m[1], `${m[2]}-${m[3]}`]);
-  else if ((m = /^\/(texas|florida|alaska|colorado)\/([a-z0-9-]+)-(\d{5})\/$/.exec(path))) {
+  // City pages: ZIP-level (/texas/austin-78735/) or merged city-level (/florida/miami/, no ZIP).
+  if ((m = /^\/(texas|florida|alaska|colorado)\/([a-z0-9-]+)-(\d{5})\/([a-z0-9-]+)\/$/.exec(path)) ||
+      (m = /^\/(texas|florida|alaska|colorado)\/([a-z0-9-]+)()\/([a-z0-9-]+)\/$/.exec(path))) html = servicePage(html, url, [null, m[1], m[3] ? `${m[2]}-${m[3]}` : m[2]]);
+  else if ((m = /^\/(texas|florida|alaska|colorado)\/([a-z0-9-]+)-(\d{5})\/$/.exec(path)) ||
+           (m = /^\/(texas|florida|alaska|colorado)\/([a-z0-9-]+)()\/$/.exec(path))) {
     const addr = /"addressLocality":\s*"([^"]+)",\s*"addressRegion":\s*"([A-Z]{2})",\s*"postalCode":\s*"(\d{5})"/.exec(html);
     const prev = /"@type":\s*"City",\s*"name":\s*"([^"]+)",\s*"containedInPlace":\s*\{\s*"@type":\s*"State",\s*"name":\s*"([^"]+)"/.exec(html);
     const code = { texas: 'TX', florida: 'FL', alaska: 'AK', colorado: 'CO' }[m[1]];
-    const ctx = { city: addr ? addr[1] : prev ? prev[1] : m[2].split('-').map(w => w[0].toUpperCase() + w.slice(1)).join(' '), zip: m[3], st: code, stateName: STATE_NAMES[code] };
+    const ctx = { city: addr ? addr[1] : prev ? prev[1] : m[2].split('-').map(w => w[0].toUpperCase() + w.slice(1)).join(' '), zip: m[3] || '', st: code, stateName: STATE_NAMES[code] };
     html = cityHub(html, url, ctx);
   }
   else if ((m = /^\/state\/([a-z0-9-]+)\/$/.exec(path)) || path === '/colorado/') {

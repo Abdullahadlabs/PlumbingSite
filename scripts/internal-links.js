@@ -99,32 +99,50 @@ function loadHubs() {
     }
   } catch (e) { /* fall back to slug names */ }
   const files = cp.execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard', '--', '*.html'], { cwd: ROOT, maxBuffer: 64e6 }).toString().split('\0');
+  const merged = loadMerged();
+  const mergedZips = new Set(merged.flatMap(m => m.zips.map(z => `${m.state}/${m.slug}-${z}`)));
   const hubs = [];
   for (const f of files) {
     const m = /^(texas|florida|alaska|colorado)\/([a-z0-9-]+)-(\d{5})\/index\.html$/.exec(f);
-    if (m) hubs.push({ state: m[1], citySlug: m[2], zip: m[3], city: names[`${m[2]}-${m[3]}`] || titleCase(m[2]) });
+    if (m && !mergedZips.has(`${m[1]}/${m[2]}-${m[3]}`)) hubs.push({ state: m[1], citySlug: m[2], zip: m[3], city: names[`${m[2]}-${m[3]}`] || titleCase(m[2]) });
   }
+  // Merged city pages (/florida/miami/): one hub standing for all of the city's ZIPs.
+  const present = new Set(files);
+  for (const m of merged) if (present.has(`${m.state}/${m.slug}/index.html`)) hubs.push({ state: m.state, citySlug: m.slug, zip: null, zips: m.zips, city: m.city });
   return hubs;
+}
+
+// scripts/merged-cities.json, written by build-merged-cities.js.
+function loadMerged() {
+  try { return JSON.parse(fs.readFileSync(path.join(__dirname, 'merged-cities.json'), 'utf8')); } catch (e) { return []; }
 }
 
 function createLinker(hubs, graph = {}) {
   const byState = {};
   for (const h of hubs) (byState[h.state] ||= []).push(h);
-  const key = h => `${h.state}/${h.citySlug}-${h.zip}`;
+  const key = h => h.zip ? `${h.state}/${h.citySlug}-${h.zip}` : `${h.state}/${h.citySlug}`;
   const byKey = new Map(hubs.map(h => [key(h), h]));
-  const byStateZip = new Map(hubs.map(h => [`${h.state}:${h.zip}`, h]));
+  const byStateZip = new Map();
+  for (const h of hubs) for (const z of h.zip ? [h.zip] : h.zips) byStateZip.set(`${h.state}:${z}`, h);
+  // ZIP URLs that now live on a merged city page.
+  const mergedTo = new Map();
+  for (const h of hubs) if (!h.zip) for (const z of h.zips) mergedTo.set(`${h.state}/${h.citySlug}-${z}`, `/${h.state}/${h.citySlug}/`);
   const cache = new Map();
+  const label = h => h.zip ? `${h.city} ${h.zip}` : h.city;
+  const findHub = (state, citySlug, zip) => byKey.get(zip ? `${state}/${citySlug}-${zip}` : `${state}/${citySlug}`);
 
   // Nearby areas: breadth-first walk of the neighbour graph (closest rings first, list order within a
   // ring), limited to hubs in the same state. If the walk finds too few, fill with the numerically
   // nearest ZIPs of the same 3-digit postal region only, so a list never jumps across the state.
   // Returns same-city ZIPs and other cities (one ZIP per city), nearest first.
   function neighbours(state, citySlug, zip) {
-    const k = `${state}/${citySlug}-${zip}`;
+    const k = zip ? `${state}/${citySlug}-${zip}` : `${state}/${citySlug}`;
     if (cache.has(k)) return cache.get(k);
-    const order = [];
-    const seen = new Set([zip]);
-    let ring = [zip];
+    const self = findHub(state, citySlug, zip);
+    const start = zip ? [zip] : (self ? self.zips : []);
+    const order = [], inOrder = new Set();
+    const seen = new Set(start);
+    let ring = [...start];
     while (ring.length && order.length < 120) {
       const next = [];
       for (const u of ring) for (const v of graph[u] || []) {
@@ -132,14 +150,18 @@ function createLinker(hubs, graph = {}) {
         seen.add(v);
         next.push(v);
         const h = byStateZip.get(`${state}:${v}`);
-        if (h) order.push(h);
+        if (h && h !== self && !inOrder.has(h)) { inOrder.add(h); order.push(h); }
       }
       ring = next;
     }
-    const pre = zip.slice(0, 3);
-    const fill = (byState[state] || []).filter(h => h.zip !== zip && !seen.has(h.zip) && h.zip.slice(0, 3) === pre)
-      .sort((a, b) => Math.abs(+a.zip - +zip) - Math.abs(+b.zip - +zip) || a.zip.localeCompare(b.zip));
-    const all = [...order, ...fill];
+    const ref = start[0] || '00000', pre = ref.slice(0, 3);
+    const fill = (byState[state] || []).filter(h => h.zip && h !== self && !seen.has(h.zip) && h.zip.slice(0, 3) === pre)
+      .sort((a, b) => Math.abs(+a.zip - +ref) - Math.abs(+b.zip - +ref) || a.zip.localeCompare(b.zip));
+    // Merged city pages: towns named after the city (Miami Gardens, North Miami) border it, which
+    // the ZIP-number data cannot show when a metro's neighbour lists form a closed cluster.
+    const named = !zip && self ? (byState[state] || []).filter(h => h.zip && h.citySlug !== citySlug &&
+      new RegExp(`(^|-)${citySlug}(-|$)`).test(h.citySlug) && !inOrder.has(h)) : [];
+    const all = [...order, ...named, ...fill];
     const sameCity = all.filter(h => h.citySlug === citySlug);
     const others = [], cities = new Set();
     for (const h of all) if (h.citySlug !== citySlug && !cities.has(h.citySlug)) { cities.add(h.citySlug); others.push(h); }
@@ -147,7 +169,7 @@ function createLinker(hubs, graph = {}) {
     cache.set(k, r);
     return r;
   }
-  const hubUrl = h => `/${h.state}/${h.citySlug}-${h.zip}/`;
+  const hubUrl = h => h.zip ? `/${h.state}/${h.citySlug}-${h.zip}/` : `/${h.state}/${h.citySlug}/`;
 
   function canonicalPath(html) {
     const m = /<link[^>]+rel="canonical"[^>]+href="https:\/\/homeplumbingusa\.com(\/[^"]*)"/.exec(html);
@@ -161,15 +183,31 @@ function createLinker(hubs, graph = {}) {
       .replace(/href="\/(privacy-policy|terms-and-conditions)"/g, 'href="/$1/"')
       .replace(/href="\/blog"/g, 'href="/blog/"')
       .replace(/href="\/blog\?category=/g, 'href="/blog/?category=')
-      .replace(/href="\/state\/colorado\/"/g, 'href="/colorado/"');
+      .replace(/href="\/state\/colorado\/"/g, 'href="/colorado/"')
+      // Links to ZIP pages that were merged into a city page go straight to the city page.
+      .replace(/href="(?:https:\/\/homeplumbingusa\.com)?\/(texas|florida|alaska|colorado)\/([a-z0-9-]+-\d{5})\/([^"]*)"/g,
+        (all, st, slugZip, rest) => { const to = mergedTo.get(`${st}/${slugZip}`); return to ? `href="${to}${rest}"` : all; });
+  }
+
+  // State hub city grids list every ZIP; a merged city gets one card.
+  function dedupeCityCards(html) {
+    const seen = new Set();
+    return html.replace(/\s*<a href="(\/(?:texas|florida|alaska|colorado)\/[a-z0-9-]+\/)" class="area-card">([\s\S]*?)<\/a>/g, (all, href, inner) => {
+      const h = byKey.get(href.slice(1, -1));
+      if (!h || h.zip) return all;
+      if (seen.has(href)) return '';
+      seen.add(href);
+      return all.replace(/<div class="area-zip">[^<]*<\/div>/, `<div class="area-zip">${h.zips.length} ZIP codes</div>`);
+    });
   }
 
   // ---------- city service pages ----------
   function serviceBlock(state, citySlug, zip, svc) {
-    const h = byKey.get(`${state}/${citySlug}-${zip}`);
+    const h = findHub(state, citySlug, zip);
     const city = h ? h.city : titleCase(citySlug);
     const st = STATES[state];
-    const base = `/${state}/${citySlug}-${zip}/`;
+    const base = zip ? `/${state}/${citySlug}-${zip}/` : `/${state}/${citySlug}/`;
+    const place = zip ? `${city} ${zip}` : city;
     const { sameCity, others } = neighbours(state, citySlug, zip);
     const near = [...sameCity.slice(0, 3), ...others, ...sameCity.slice(3)].slice(0, 8);
     const li = (href, text) => `<li style="margin: 0 0 8px;"><a href="${href}" style="color: var(--primary-light); text-decoration: none; font-weight: 600;">${esc(text)}</a></li>`;
@@ -180,11 +218,11 @@ function createLinker(hubs, graph = {}) {
           </div>`;
     const svcName = SERVICE_NAME[svc] || titleCase(svc);
     const cols = [
-      col(`More plumbing services in ${city} ${zip}`, SERVICES.filter(([s]) => s !== svc).map(([s, n]) => li(`${base}${s}/`, `${n} in ${city}`))),
-      near.length ? col(`${svcName} in nearby areas`, near.map(n => li(`${hubUrl(n)}${svc}/`, `${svcName} in ${n.city} ${n.zip}`))) : '',
+      col(`More plumbing services in ${place}`, SERVICES.filter(([s]) => s !== svc).map(([s, n]) => li(`${base}${s}/`, `${n} in ${city}`))),
+      near.length ? col(`${svcName} in nearby areas`, near.map(n => li(`${hubUrl(n)}${svc}/`, `${svcName} in ${label(n)}`))) : '',
       col('Helpful guides', [
         ...(SERVICE_GUIDES[svc] || []).map(g => li(`/blog/${g}/`, GUIDES[g])),
-        li(`${base}`, `All plumbing services in ${city} ${zip}`),
+        li(`${base}`, `All plumbing services in ${place}`),
         li(st.hub, `Plumbing services across ${st.name}`)
       ])
     ].filter(Boolean);
@@ -224,20 +262,21 @@ function createLinker(hubs, graph = {}) {
         <h3 style="font-size: 1.05rem; color: var(--text-white); margin-bottom: 4px; font-weight: 700; display: flex; align-items: center; gap: 8px;">
           <i class="fas fa-map-pin" style="color: var(--primary); font-size: 0.9rem;"></i> ${esc(h.city)}, ${st.code}
         </h3>
-        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px;">ZIP Code: ${h.zip} | Prompt emergency repairs, water line fixes, and drain cleaning.</p>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px;">${h.zip ? `ZIP Code: ${h.zip}` : `${h.zips.length} ZIP codes`} | Prompt emergency repairs, water line fixes, and drain cleaning.</p>
       </div>
       <a href="${hubUrl(h)}" style="color: var(--accent); font-size: 0.88rem; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
-        Plumbers in ${esc(h.city)} ${h.zip} <i class="fas fa-arrow-right" style="font-size: 0.75rem;"></i>
+        Plumbers in ${esc(label(h))} <i class="fas fa-arrow-right" style="font-size: 0.75rem;"></i>
       </a>
     </div>
   `;
   }
 
   function applyHub(html, state, citySlug, zip) {
-    const h = byKey.get(`${state}/${citySlug}-${zip}`);
+    const h = findHub(state, citySlug, zip);
     const city = h ? h.city : titleCase(citySlug);
+    const self = zip ? `${citySlug}-${zip}` : citySlug;
     // Descriptive anchors on this hub's own service links.
-    html = html.replace(new RegExp(`(<a href="/${state}/${citySlug}-${zip}/([a-z0-9-]+)/"[^>]*>)\\s*Learn More(\\s*<i)`, 'g'),
+    html = html.replace(new RegExp(`(<a href="/${state}/${self}/([a-z0-9-]+)/"[^>]*>)\\s*Learn More(\\s*<i)`, 'g'),
       (all, open, svc, tail) => `${open}\n                ${esc(SERVICE_NAME[svc] || titleCase(svc))} in ${esc(city)}${tail}`);
     if (state === 'colorado') {
       // Curated, coordinate-based list already; only the anchor text changes.
@@ -320,8 +359,12 @@ function createLinker(hubs, graph = {}) {
     let m;
     if ((m = /^\/(texas|florida|alaska|colorado)\/([a-z0-9-]+)-(\d{5})\/([a-z0-9-]+)\/$/.exec(p))) out = applyService(out, m[1], m[2], m[3], m[4]);
     else if ((m = /^\/(texas|florida|alaska|colorado)\/([a-z0-9-]+)-(\d{5})\/$/.exec(p))) out = fixStateCrumb(applyHub(out, m[1], m[2], m[3]), m[1]);
+    // Merged city pages (/florida/miami/ and /florida/miami/drain-cleaning/).
+    else if ((m = /^\/(texas|florida|alaska|colorado)\/([a-z0-9-]+)\/([a-z0-9-]+)\/$/.exec(p)) && findHub(m[1], m[2], null)) out = applyService(out, m[1], m[2], null, m[3]);
+    else if ((m = /^\/(texas|florida|alaska|colorado)\/([a-z0-9-]+)\/$/.exec(p)) && findHub(m[1], m[2], null)) out = fixStateCrumb(applyHub(out, m[1], m[2], null), m[1]);
     else if ((m = /^\/blog\/([a-z0-9-]+)\/$/.exec(p))) out = applyPost(out, m[1]);
     else if ((m = /^\/state\/([a-z0-9-]+)\/$/.exec(p)) && !STATES[m[1]]) out = applyThinStateHub(out, m[1]);
+    else if ((m = /^\/state\/([a-z0-9-]+)\/$/.exec(p))) out = dedupeCityCards(out);
     return out;
   }
   return { apply, neighbours };

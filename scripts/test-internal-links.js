@@ -75,4 +75,23 @@ for (const list of Object.values(SERVICE_GUIDES)) for (const g of list) assert(G
 const home = apply(page('/', '<a href="/state/colorado/">CO</a><a href="/blog?category=water-heaters">W</a>'));
 assert(home.includes('href="/colorado/"') && home.includes('href="/blog/?category=water-heaters"'));
 
+// Merged city pages: one hub for several ZIPs; links to those ZIPs go to the city page.
+{
+  const mhubs = [
+    { state: 'florida', citySlug: 'miami', zip: null, zips: ['33122', '33125'], city: 'Miami' },
+    { state: 'florida', citySlug: 'miami-gardens', zip: '33056', city: 'Miami Gardens' },
+    { state: 'florida', citySlug: 'hialeah', zip: '33010', city: 'Hialeah' }];
+  const L = createLinker(mhubs, { 33122: ['33125', '33010'], 33010: ['33122'] });
+  const nb = L.neighbours('florida', 'miami', null);
+  assert.deepEqual(nb.others.map(h => h.city), ['Hialeah', 'Miami Gardens'], 'graph first, then towns named after the city');
+  const other = L.apply(page('/florida/hialeah-33010/', '<a href="/florida/miami-33125/">M</a><a href="/florida/miami-33125/drain-cleaning/">D</a>'));
+  assert(other.includes('href="/florida/miami/"') && other.includes('href="/florida/miami/drain-cleaning/"') && !other.includes('miami-33125'), 'merged ZIP links rewritten');
+  const stateHub = L.apply(page('/state/florida/', ['33122', '33125'].map(z => `\n<a href="/florida/miami-${z}/" class="area-card"><span class="area-title">Miami</span><div class="area-zip">${z}</div></a>`).join('')));
+  assert.equal((stateHub.match(/class="area-card"/g) || []).length, 1, 'one card per merged city');
+  assert(stateHub.includes('<div class="area-zip">2 ZIP codes</div>'));
+  const cityPage = L.apply(page('/florida/miami/drain-cleaning/', '<h1>D</h1><section><h2>Need Professional Drain Cleaning?</h2></section>'));
+  assert(cityPage.includes('More plumbing services in Miami<') && cityPage.includes('href="/florida/hialeah-33010/drain-cleaning/"'), 'city-level service block');
+  assert.equal(L.apply(cityPage), cityPage, 'city page idempotent');
+}
+
 console.log('internal-links tests passed');
